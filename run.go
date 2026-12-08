@@ -10,7 +10,7 @@ import(
 )
 func run(image string, args []string) int {
     id := strconv.Itoa(os.Getpid())
-
+//    ensureBridge()
     rootfs, cleanupFS, err := mountOverlay(id, image)
     if err != nil {
         log.Printf("filesystem: %v", err)
