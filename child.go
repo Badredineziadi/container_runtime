@@ -23,6 +23,9 @@ func child(rootfs string, args []string) {
 	}
 
 	// Replace this process with the user's command, which becomes PID 1.
+ dropCapabilities()
+	setNoNewPrivs()
+	applySeccomp()
 	must(syscall.Exec(path, args, env))
 }
 
